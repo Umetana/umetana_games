@@ -131,7 +131,7 @@ async function init() {
 
   function shake() {
     if (mode !== 'playing' || !game.startShake()) return;
-    ui.shake.blur();
+    ui.field.focus({ preventScroll: true });
     refreshShake();
   }
 
@@ -147,7 +147,7 @@ async function init() {
     ui.overlay.hidden = mode === 'playing';
     refreshNext();
     refreshShake();
-    if (mode === 'playing' && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    if (mode === 'playing') ui.field.focus({ preventScroll: true });
   }
 
   function start() {
@@ -228,25 +228,46 @@ async function init() {
   ui.touchControls.querySelector('[data-drop]').onclick = drop;
 
   const gameKeys = new Set([...left, ...right, 'KeyQ', 'KeyE', 'Space', 'Escape', 'KeyR', 'KeyF']);
+  const keyAliases = new Map([
+    ['ArrowLeft', 'ArrowLeft'], ['ArrowRight', 'ArrowRight'],
+    ['a', 'KeyA'], ['d', 'KeyD'], ['q', 'KeyQ'], ['e', 'KeyE'],
+    ['r', 'KeyR'], ['f', 'KeyF'], [' ', 'Space'], ['Escape', 'Escape'],
+  ]);
+  // Embedded browsers can forward a key without its physical code.
+  const legacyKeys = new Map([
+    [37, 'ArrowLeft'], [39, 'ArrowRight'], [65, 'KeyA'], [68, 'KeyD'],
+    [81, 'KeyQ'], [69, 'KeyE'], [82, 'KeyR'], [70, 'KeyF'],
+    [32, 'Space'], [27, 'Escape'],
+  ]);
+
+  function gameKey(event) {
+    if (gameKeys.has(event.code)) return event.code;
+    if (event.code && event.code !== 'Unidentified') return;
+    const key = event.key ?? '';
+    return keyAliases.get(key.length === 1 ? key.toLowerCase() : key) ?? legacyKeys.get(event.keyCode);
+  }
+
   window.addEventListener('keydown', event => {
-    if (!gameKeys.has(event.code) || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.code === 'Space' && event.target instanceof HTMLButtonElement) return;
+    const key = gameKey(event);
+    if (!key || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (key === 'Space' && event.target instanceof HTMLButtonElement) return;
     if (mode !== 'playing' && mode !== 'paused' && mode !== 'confirm') return;
     event.preventDefault();
-    pressed.add(event.code);
-    if (event.repeat) return;
-    if (event.code === 'Escape') {
+    const held = pressed.has(key);
+    pressed.add(key);
+    if (held || event.repeat) return;
+    if (key === 'Escape') {
       if (mode === 'confirm') ui.secondary.click();
       else pause();
     }
-    if (event.code === 'KeyR') restart();
+    if (key === 'KeyR') restart();
     if (mode !== 'playing') return;
-    if (event.code === 'KeyF') shake();
-    if (event.code === 'KeyQ') game.aim(0, -config.rotateDegrees);
-    if (event.code === 'KeyE') game.aim(0, config.rotateDegrees);
-    if (event.code === 'Space') drop();
+    if (key === 'KeyF') shake();
+    if (key === 'KeyQ') game.aim(0, -config.rotateDegrees);
+    if (key === 'KeyE') game.aim(0, config.rotateDegrees);
+    if (key === 'Space') drop();
   });
-  window.addEventListener('keyup', event => pressed.delete(event.code));
+  window.addEventListener('keyup', event => pressed.delete(gameKey(event)));
   window.addEventListener('blur', () => {
     pressed.clear();
     touchMoves.clear();
