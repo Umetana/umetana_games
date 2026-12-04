@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SUPERFAT SURVIVORSのブラウザ試遊版">
     <title>SUPERFAT SURVIVORS</title>
-    <script type="module" crossorigin src="./assets/index-C7G1FxaD.js"></script>
+    <script type="module" crossorigin src="./assets/index-Ckjpwi7j.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/phaser-DFK5Ua9d.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DfW7_pgc.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-ClsLw1Ky.css">
   </head>
   <body>
     <main class="game" aria-label="SUPERFAT SURVIVORS">
@@ -20,16 +20,17 @@
           <div class="stat-label">LV <span id="level">1</span><span id="xp-label">0 / 3 XP</span></div>
           <div class="meter xp"><div id="xp-meter"></div></div>
           <div id="magnet-status" class="passive-status" hidden></div>
+          <div id="supply-status" class="passive-status" hidden></div>
           <div class="overdrive-status" id="overdrive-status">
-            <div class="overdrive-name">CALORIE OVER DRIVE</div>
+            <div class="overdrive-name" id="overdrive-name">CALORIE OVER DRIVE Lv.1</div>
             <progress id="overdrive-meter" max="100" value="0" aria-label="CALORIE OVER DRIVE"></progress>
             <div id="overdrive-label">0%</div>
           </div>
           <div class="camera-zoom">表示 <span id="camera-zoom" aria-live="polite">1.5倍</span> · Zで切替</div>
         </div>
-        <div class="clock">
+        <div class="clock" id="round-clock">
           <div id="time"></div>
-          <small>残り時間</small>
+          <small id="clock-label">残り時間</small>
         </div>
         <div class="score">
           <div>撃破 <strong id="kills">0</strong></div>
@@ -40,7 +41,7 @@
         </div>
       </section>
       <div id="enforcer-status" class="enforcer-status" hidden>
-        <span>ENFORCER</span>
+        <span id="boss-name"></span>
         <div class="meter"><div id="enforcer-meter"></div></div>
       </div>
       <section id="overlay" class="overlay title-screen" aria-label="ゲームメニュー">
