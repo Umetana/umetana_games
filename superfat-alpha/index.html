@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SUPERFAT SURVIVORSのブラウザ試遊版">
     <title>SUPERFAT SURVIVORS</title>
-    <script type="module" crossorigin src="./assets/index-Ckjpwi7j.js"></script>
+    <script type="module" crossorigin src="./assets/index-LaFLmkCt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/phaser-DFK5Ua9d.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-ClsLw1Ky.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-gq4P3j6z.css">
   </head>
   <body>
     <main class="game" aria-label="SUPERFAT SURVIVORS">
@@ -21,6 +21,7 @@
           <div class="meter xp"><div id="xp-meter"></div></div>
           <div id="magnet-status" class="passive-status" hidden></div>
           <div id="supply-status" class="passive-status" hidden></div>
+          <div id="build-status" class="passive-status">自由枠 0/4</div>
           <div class="overdrive-status" id="overdrive-status">
             <div class="overdrive-name" id="overdrive-name">CALORIE OVER DRIVE Lv.1</div>
             <progress id="overdrive-meter" max="100" value="0" aria-label="CALORIE OVER DRIVE"></progress>
@@ -35,9 +36,7 @@
         <div class="score">
           <div>撃破 <strong id="kills">0</strong></div>
           <div id="weapon">HEAVY PUNCH</div>
-          <div id="burger-weapon" hidden></div>
-          <div id="quake-weapon" hidden></div>
-          <div id="fries-weapon" hidden></div>
+          <div id="bonus-skills"></div>
         </div>
       </section>
       <div id="enforcer-status" class="enforcer-status" hidden>
